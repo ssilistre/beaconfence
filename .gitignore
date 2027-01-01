@@ -28,6 +28,9 @@ node_modules/
 # Never include a profile, network trace, hosts file, or an audit export
 Cache/
 Cache_Data/
+sqldb[0-9]*
+data_[0-9]*
+*.sqlite*
 *_0
 *_1
 *.har

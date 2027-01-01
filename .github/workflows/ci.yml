@@ -1,0 +1,154 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  platform:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, python: "3.9"}
+          - {os: ubuntu-latest, python: "3.14"}
+          - {os: macos-latest, python: "3.13"}
+          - {os: windows-latest, python: "3.13"}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Synthetic tests in temporary directories
+        run: python -B -m tools.run_tests
+      - name: Build and smoke-test the portable archive
+        shell: bash
+        run: |
+          set -eo pipefail
+          python -B -m tools.build
+          python -I -S dist/beaconfence.pyz --version
+          python -I -S dist/beaconfence.pyz rules hosts
+          cat dist/SHA256SUMS
+
+  verify:
+    name: Static analysis, mutation evidence and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install the pinned development linter
+        run: |
+          python3 -m pip install --require-hashes --only-binary=:all: --no-deps -r requirements-dev.txt
+      - name: Test the test-quality checker
+        run: python3 .claude/test-kalitesi.py --self-test
+      - name: Verify all checks
+        run: make qa
+      - name: Verify checksums
+        working-directory: dist
+        run: sha256sum --check SHA256SUMS
+      - name: Test the resolver in an isolated container
+        run: |
+          set -eo pipefail
+          docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt=no-new-privileges --user 65534:65534 \
+            --add-host=s-cdn.anthropic.com:0.0.0.0 --add-host=s-cdn.anthropic.com::: \
+            -v "$PWD/dist:/dist:ro" \
+            python:3.13-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f \
+            python3 -I -S /dist/beaconfence.pyz verify
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: beaconfence
+          if-no-files-found: error
+          path: |
+            dist/beaconfence.pyz
+            dist/beaconfence-browser.zip
+            dist/beaconfence-hosts.txt
+            dist/beaconfence-dnsmasq.conf
+            dist/SHA256SUMS
+          retention-days: 7
+
+  mutations:
+    name: Reproduce protected behavior tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the development image
+        run: docker build -t beaconfence-qa .
+      - name: Repeat every fault in a disposable copy without network access
+        run: |
+          set -eo pipefail
+          git archive HEAD | docker run -i --rm --network none --read-only --cap-drop ALL \
+            --security-opt=no-new-privileges --user 65534:65534 --memory 768m \
+            --tmpfs /work:rw,nosuid,nodev,mode=1777 --tmpfs /tmp:rw,nosuid,nodev,mode=1777 \
+            beaconfence-qa bash -eo pipefail -c '
+              mkdir /work/checkout
+              cd /work/checkout
+              tar --no-same-owner -xf -
+              git init -q
+              git add -A
+              python3 -B -m tools.prove
+              python3 -B -m tools.check_evidence
+            '
+
+  browser:
+    name: Chromium / isolated network
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate extension rules and requests against loopback
+        run: |
+          set -eo pipefail
+          # Chromium stores its compiled rules beside an unpacked extension.
+          # Extract a disposable copy so the source checkout stays untouched.
+          git archive HEAD extension tools/browser_smoke.cjs | \
+            docker run -i --rm --network none --cap-drop ALL --security-opt=no-new-privileges \
+            --cpus 2 --memory 1440m -w /work \
+            mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe \
+            bash -ec 'tar --no-same-owner -xf -; node tools/browser_smoke.cjs'
+
+  gate:
+    name: Quality Gate
+    if: ${{ always() }}
+    needs: [platform, verify, mutations, browser]
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require every check
+        env:
+          PLATFORMS: ${{ needs.platform.result }}
+          VERIFICATION: ${{ needs.verify.result }}
+          MUTATIONS: ${{ needs.mutations.result }}
+          BROWSER: ${{ needs.browser.result }}
+        run: |
+          set -eo pipefail
+          test "$PLATFORMS" = success
+          test "$VERIFICATION" = success
+          test "$MUTATIONS" = success
+          test "$BROWSER" = success

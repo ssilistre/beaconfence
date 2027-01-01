@@ -1,0 +1,23 @@
+komut: python3 -B -m unittest tests.test_hosts
+dosya: beaconfence/hosts.py
+bul: "if _identity(current) != _identity(original) or latest != before:"
+degistir: "if False:"
+hash: b392fa908a85d511
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: 384518c396ec2636
+---
+.F............
+======================================================================
+FAIL: test_changed_snapshot_cancels_replacement (tests.test_hosts.ManagedHosts.test_changed_snapshot_cancels_replacement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_hosts.py", line 131, in test_changed_snapshot_cancels_replacement
+    with patch.object(hosts, "_read", side_effect=edit), self.assertRaises(hosts.HostsError):
+                                                         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: HostsError not raised
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.755s
+
+FAILED (failures=1)

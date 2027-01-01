@@ -1,0 +1,19 @@
+[
+  {
+    "id": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "regexFilter": "^(https?|wss?)://([^/?#@\\\\]*@)?s-cdn\\.anthropic\\.com\\.?(:[0-9]+)?([/?#]|$)",
+      "isUrlFilterCaseSensitive": false
+    }
+  },
+  {
+    "id": 2,
+    "action": { "type": "block" },
+    "condition": {
+      "regexFilter": "^(https?|wss?)://([^/?#@\\\\]*@)?s-cdn\\.anthropic\\.com\\.?(:[0-9]+)?([/?#]|$)",
+      "isUrlFilterCaseSensitive": false,
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]

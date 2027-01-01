@@ -1,0 +1,10 @@
+# Destinations, private inputs, privileged writes, filtering and distribution.
+beaconfence/__init__.py
+beaconfence/hosts.py
+beaconfence/audit.py
+beaconfence/profiles.py
+beaconfence/sqlcache.py
+beaconfence/cli.py
+extension/manifest.json
+extension/rules.json
+tools/build.py

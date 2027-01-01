@@ -1,0 +1,33 @@
+komut: python3 -B -m unittest tests.test_profiles
+dosya: beaconfence/profiles.py
+bul: "drive_type not in (2, 3, 6)"
+degistir: "drive_type not in (2, 3, 4, 6)"
+hash: 20c0beeaab700bc0
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: b34db00efc5a2013
+---
+........F
+======================================================================
+FAIL: test_windows_rejects_network_drives_and_junctions_before_descent (tests.test_profiles.DesktopProfiles.test_windows_rejects_network_drives_and_junctions_before_descent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_profiles.py", line 108, in test_windows_rejects_network_drives_and_junctions_before_descent
+    _windows_directory(path)
+    ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/work/beaconfence/profiles.py", line 77, in _windows_directory
+    info = os.lstat(current)
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: network drive accessed
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.076s
+
+FAILED (failures=1)

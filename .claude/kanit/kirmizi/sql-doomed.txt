@@ -1,0 +1,23 @@
+komut: python3 -B -m unittest tests.test_sqlcache
+dosya: beaconfence/sqlcache.py
+bul: "WHERE doomed=0 LIMIT ?"
+degistir: "WHERE doomed IN (0,1) LIMIT ?"
+hash: 07f9720068e6042f
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: 9fe047924dc97b9c
+---
+........F.........
+======================================================================
+FAIL: test_live_metadata_only_without_side_effects (tests.test_sqlcache.SqlCache.test_live_metadata_only_without_side_effects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_sqlcache.py", line 120, in test_live_metadata_only_without_side_effects
+    self.assertEqual(report["scanned_entries"], 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 4 != 3
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.647s
+
+FAILED (failures=1)

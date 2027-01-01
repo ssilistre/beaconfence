@@ -1,0 +1,23 @@
+komut: python3 -B -m unittest tests.test_hosts
+dosya: beaconfence/hosts.py
+bul: "info.st_nlink != 1"
+degistir: "info.st_nlink < 1"
+hash: b392fa908a85d511
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: e2111dab3edcce81
+---
+.......F......
+======================================================================
+FAIL: test_hardlink_and_symlink_are_not_replaced (tests.test_hosts.ManagedHosts.test_hardlink_and_symlink_are_not_replaced)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_hosts.py", line 147, in test_hardlink_and_symlink_are_not_replaced
+    with self.assertRaises(hosts.HostsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: HostsError not raised
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.267s
+
+FAILED (failures=1)

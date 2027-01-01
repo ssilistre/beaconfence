@@ -1,0 +1,50 @@
+komut: python3 -B -m unittest tests.test_hosts
+dosya: beaconfence/hosts.py
+bul: "if _mapped_elsewhere(plain):\n        raise"
+degistir: "if False:\n        raise"
+hash: b392fa908a85d511
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: a6d3ccf1e5b2e6da
+---
+...FFFF..........
+======================================================================
+FAIL: test_custom_mappings_and_partial_rules_are_never_claimed (tests.test_hosts.ManagedHosts.test_custom_mappings_and_partial_rules_are_never_claimed) (mapping=b'192.0.2.4 example S-CDN.Anthropic.COM. # test\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_hosts.py", line 76, in test_custom_mappings_and_partial_rules_are_never_claimed
+    with self.assertRaises(hosts.HostsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: HostsError not raised
+
+======================================================================
+FAIL: test_custom_mappings_and_partial_rules_are_never_claimed (tests.test_hosts.ManagedHosts.test_custom_mappings_and_partial_rules_are_never_claimed) (mapping=b'0.0.0.0 s-cdn.anthropic.com\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_hosts.py", line 76, in test_custom_mappings_and_partial_rules_are_never_claimed
+    with self.assertRaises(hosts.HostsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: HostsError not raised
+
+======================================================================
+FAIL: test_custom_mappings_and_partial_rules_are_never_claimed (tests.test_hosts.ManagedHosts.test_custom_mappings_and_partial_rules_are_never_claimed) (mapping=b':: s-cdn.anthropic.com\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_hosts.py", line 76, in test_custom_mappings_and_partial_rules_are_never_claimed
+    with self.assertRaises(hosts.HostsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: HostsError not raised
+
+======================================================================
+FAIL: test_custom_mappings_and_partial_rules_are_never_claimed (tests.test_hosts.ManagedHosts.test_custom_mappings_and_partial_rules_are_never_claimed) (mapping=b'0.0.0.0 s-cdn.anthropic.com\n:: s-cdn.anthropic.com\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_hosts.py", line 76, in test_custom_mappings_and_partial_rules_are_never_claimed
+    with self.assertRaises(hosts.HostsError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: HostsError not raised
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.947s
+
+FAILED (failures=4)

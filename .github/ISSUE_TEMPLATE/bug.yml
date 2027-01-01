@@ -1,0 +1,44 @@
+name: Bug report
+description: Report unexpected behavior using made-up examples.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not share your cache, raw terminal output, HAR files, URLs, titles, account IDs or screenshots containing personal data.** Use the private security channel for disclosures.
+  - type: input
+    id: version
+    attributes:
+      label: BeaconFence version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [macOS, Windows, Linux, Other Unix, Chromium extension]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps using synthetic data
+      description: Include the OS, Python or browser version and the action you tried. Replace paths with placeholders.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+      description: Paraphrase errors. Leave out real requests and identifying details.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Before posting
+      options:
+        - label: I removed personal data and used fabricated examples.
+          required: true

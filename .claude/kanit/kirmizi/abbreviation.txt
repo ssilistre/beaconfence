@@ -1,0 +1,32 @@
+komut: python3 -B -m unittest tests.test_cli
+dosya: beaconfence/cli.py
+bul: "allow_abbrev=False"
+degistir: "allow_abbrev=True"
+hash: 2a573b37f5eb4ded
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: 15e5c4631e185075
+---
+.......FF.....
+======================================================================
+FAIL: test_only_explicit_apply_changes_the_hosts_file (tests.test_cli.ControlSurface.test_only_explicit_apply_changes_the_hosts_file) (flag='--app')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 52, in test_only_explicit_apply_changes_the_hosts_file
+    self.assertNotEqual(code, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_only_explicit_apply_changes_the_hosts_file (tests.test_cli.ControlSurface.test_only_explicit_apply_changes_the_hosts_file) (flag='--a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 52, in test_only_explicit_apply_changes_the_hosts_file
+    self.assertNotEqual(code, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.996s
+
+FAILED (failures=2)

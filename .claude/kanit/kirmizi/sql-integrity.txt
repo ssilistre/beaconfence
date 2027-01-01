@@ -1,0 +1,23 @@
+komut: python3 -B -m unittest tests.test_sqlcache
+dosya: beaconfence/sqlcache.py
+bul: "if _persistent_hash(key) != key_hash & _MASK:"
+degistir: "if False:"
+hash: 07f9720068e6042f
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: 2e8ec8726706cc0c
+---
+.....F............
+======================================================================
+FAIL: test_corrupt_checksums_keys_and_metadata_leave_only_good_records (tests.test_sqlcache.SqlCache.test_corrupt_checksums_keys_and_metadata_leave_only_good_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_sqlcache.py", line 163, in test_corrupt_checksums_keys_and_metadata_leave_only_good_records
+    self.assertEqual(report["scanned_entries"], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.876s
+
+FAILED (failures=1)

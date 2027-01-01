@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "BeaconFence",
+  "version": "0.1.0",
+  "description": "Blocks requests to s-cdn.anthropic.com in this browser profile without reading pages or logging traffic.",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "BeaconFence",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "permissions": ["declarativeNetRequest"],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "beaconfence",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  }
+}

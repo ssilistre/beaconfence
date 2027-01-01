@@ -1,0 +1,23 @@
+komut: python3 -B -m unittest tests.test_profiles
+dosya: beaconfence/profiles.py
+bul: "if unsafe_attributes(info) or not stat.S_ISDIR(info.st_mode):"
+degistir: "if not stat.S_ISDIR(info.st_mode):"
+hash: 20c0beeaab700bc0
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: 5066659222e6271a
+---
+........F
+======================================================================
+FAIL: test_windows_rejects_network_drives_and_junctions_before_descent (tests.test_profiles.DesktopProfiles.test_windows_rejects_network_drives_and_junctions_before_descent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_profiles.py", line 111, in test_windows_rejects_network_drives_and_junctions_before_descent
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.059s
+
+FAILED (failures=1)

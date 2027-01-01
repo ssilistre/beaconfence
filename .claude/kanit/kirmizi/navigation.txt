@@ -1,0 +1,34 @@
+komut: python3 -B -m unittest tests.test_extension
+dosya: extension/rules.json
+bul: "[\"main_frame\"]"
+degistir: "[\"sub_frame\"]"
+hash: f03273cdbdf0b780
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: cb1fcfe18a31710b
+---
+F.....
+======================================================================
+FAIL: test_all_request_types_from_any_site (tests.test_extension.BlockRules.test_all_request_types_from_any_site)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_extension.py", line 48, in test_all_request_types_from_any_site
+    self.assertEqual(explicit_types, [["main_frame"]])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [['sub_frame']] != [['main_frame']]
+
+First differing element 0:
+['sub_frame']
+['main_frame']
+
+- [['sub_frame']]
+?    ^^^
+
++ [['main_frame']]
+?    ^^^^
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.010s
+
+FAILED (failures=1)

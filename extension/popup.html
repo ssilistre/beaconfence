@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>BeaconFence</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header>
+      <img src="icons/128.png" width="36" height="36" alt="">
+      <h1>BeaconFence</h1>
+      <span>v0.1.0</span>
+    </header>
+    <main>
+      <section>
+        <h2>Block rule</h2>
+        <code>s-cdn.anthropic.com</code>
+      </section>
+      <h2>This browser profile only</h2>
+      <p>The rule blocks requests to every path on this exact host, regardless of which site sends them.</p>
+    </main>
+    <footer>
+      If a site stops working, open your browser’s <strong>Extensions</strong> page and turn off BeaconFence.
+    </footer>
+  </body>
+</html>

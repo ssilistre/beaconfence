@@ -1,0 +1,43 @@
+komut: python3 -B -m unittest tests.test_cli
+dosya: beaconfence/cli.py
+bul: "if report[\"skipped_entries\"]:\n            return 2"
+degistir: "if report[\"skipped_entries\"]:\n            return 0"
+hash: 2a573b37f5eb4ded
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: b17630ed1c5c64b4
+---
+F.........F..
+======================================================================
+FAIL: test_auto_discovery_distinguishes_missing_and_unreadable_candidates (tests.test_cli.ControlSurface.test_auto_discovery_distinguishes_missing_and_unreadable_candidates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 165, in test_auto_discovery_distinguishes_missing_and_unreadable_candidates
+    self.assertEqual((code, json.loads(out)["skipped_entries"]), (2, 1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 1) != (2, 1)
+
+First differing element 0:
+0
+2
+
+- (0, 1)
+?  ^
+
++ (2, 1)
+?  ^
+
+
+======================================================================
+FAIL: test_strict_audit_distinguishes_hits_from_incomplete_negatives (tests.test_cli.ControlSurface.test_strict_audit_distinguishes_hits_from_incomplete_negatives)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 127, in test_strict_audit_distinguishes_hits_from_incomplete_negatives
+    self.assertEqual(code, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.084s
+
+FAILED (failures=2)
