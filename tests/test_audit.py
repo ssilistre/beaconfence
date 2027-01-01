@@ -359,3 +359,37 @@ class CacheAudit(unittest.TestCase):
         self.assertEqual(report["matched_entries"], 1)
         self.assertEqual(report["scanned_entries"], 1)
         self.assertEqual(report["skipped_entries"], 2)
+
+    def test_invalid_beacon_query_cannot_increment_script_count(self):
+        self.write(
+            simple_entry("https://control.invalid/"),
+            simple_entry(HOST + "/images/invalid.js?t=%FF"),
+        )
+        report = scan([self.cache])
+        self.assertEqual(report["scanned_entries"], 1)
+        self.assertEqual(report["skipped_entries"], 1)
+        self.assertEqual(report["script_entries"], 0)
+
+    def test_simple_entries_that_would_hydrate_from_remote_storage_are_skipped(self):
+        self.write(simple_entry("https://example.invalid/"), simple_entry(BEACON + "x=1"))
+        real_stat = os.stat
+        real_open = os.open
+        for flag in (0x1000, 0x40000, 0x400000):
+            def offline_stat(path, *args, attribute=flag, **kwargs):
+                if str(path).endswith("0000000000000001_0"):
+                    return SimpleNamespace(
+                        st_mode=stat.S_IFREG, st_nlink=1, st_size=150, st_file_attributes=attribute,
+                    )
+                return real_stat(path, *args, **kwargs)
+
+            def deny_open(path, *args, **kwargs):
+                if str(path).endswith("0000000000000001_0"):
+                    raise AssertionError("offline file opened")
+                return real_open(path, *args, **kwargs)
+
+            with self.subTest(flag=flag), patch("os.stat", side_effect=offline_stat), patch(
+                "os.open", side_effect=deny_open
+            ):
+                report = scan([self.cache])
+                self.assertEqual(report["scanned_entries"], 1)
+                self.assertEqual(report["skipped_entries"], 1)

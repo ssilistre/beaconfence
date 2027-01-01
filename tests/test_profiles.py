@@ -107,7 +107,7 @@ class DesktopProfiles(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     _windows_directory(path)
             kernel.GetDriveTypeW.return_value = 3
-            with patch("os.lstat", side_effect=[directory, junction]):
+            with patch("os.lstat", side_effect=[directory, junction, directory, directory]):
                 with self.assertRaises(ValueError):
                     _windows_directory(path)
             with patch("os.lstat", return_value=directory):

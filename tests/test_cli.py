@@ -145,3 +145,55 @@ class ControlSurface(unittest.TestCase):
             self.assertIn("2026-07-01", text)
             self.assertIn("URLs with 2 fields", text)
             self.assertIn("incomplete", text)
+
+    def test_auto_discovery_distinguishes_missing_and_unreadable_candidates(self):
+        from tests.test_acceptance import simple_entry
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "0000000000000000_0").write_bytes(simple_entry("https://control.invalid/"))
+            inaccessible = root / "PRIVATE-FILE"
+            inaccessible.write_bytes(b"not a directory")
+            args = ("audit", "--fail-on-findings", "--json")
+            with patch("beaconfence.profiles.candidates", return_value=[root, root / "missing"]):
+                code, out, errors = self.run_cli(*args)
+            self.assertEqual((code, errors, json.loads(out)["skipped_entries"]), (0, "", 0))
+            with patch("beaconfence.profiles.candidates", return_value=[root, inaccessible]):
+                code, out, errors = self.run_cli(*args)
+            self.assertEqual((code, json.loads(out)["skipped_entries"]), (2, 1))
+            self.assertIn("Partial", errors)
+            self.assertNotIn("PRIVATE-", out + errors)
+
+    def test_empty_explicit_cache_is_never_the_current_directory(self):
+        with patch("beaconfence.audit.scan", side_effect=AssertionError("unexpected read")):
+            for invalid in ("", "  "):
+                result = self.run_cli("audit", "--cache", invalid)
+                self.assertEqual(result[0], 2)
+                self.assertEqual(result[1], "")
+
+    def test_lock_cleanup_failure_reports_the_actual_write_outcome(self):
+        original_unlink = Path.unlink
+        lock = self.hosts.with_name(".beaconfence.lock")
+
+        def fail_lock(path, *args, **kwargs):
+            if path == lock:
+                raise PermissionError("PRIVATE-LOCK")
+            return original_unlink(path, *args, **kwargs)
+
+        with patch.object(Path, "unlink", fail_lock):
+            code, out, err = self.run_cli("block", "--apply")
+        self.assertEqual(code, 2)
+        self.assertRegex(err, "applied.*lock")
+        self.assertNotIn("PRIVATE-", out + err)
+        self.assertIn("managed", self.run_cli("status")[1])
+        self.assertTrue(lock.exists())
+        lock.unlink()
+        with patch.object(Path, "unlink", fail_lock), patch.object(
+            cli.hosts, "_write", side_effect=cli.hosts.HostsError("Another editor changed the file.")
+        ):
+            code, out, err = self.run_cli("unblock", "--apply")
+        self.assertEqual(code, 2)
+        self.assertIn("Another editor", err)
+        self.assertNotIn("applied", err)
+        self.assertNotIn("PRIVATE-", out + err)
+        self.assertIn("managed", self.run_cli("status")[1])

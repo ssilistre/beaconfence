@@ -164,3 +164,25 @@ class ManagedHosts(unittest.TestCase):
             self.assertEqual(path, Path("/etc/hosts"))
         else:
             self.assertEqual(str(path).lower().split("\\")[-4:], ["system32", "drivers", "etc", "hosts"])
+
+    def test_successful_windows_replacement_with_retained_backup_is_reported(self):
+        import ctypes
+        from types import SimpleNamespace
+
+        new_file = self.path.with_name(".beaconfence-PRIVATE.tmp")
+        new_file.write_bytes(b"changed")
+
+        def replace(current, source, backup, *flags):
+            os.replace(current, backup)
+            os.replace(source, current)
+            return 1
+
+        fake = SimpleNamespace(ReplaceFileW=replace)
+        with patch.object(hosts, "os", SimpleNamespace(name="nt")), patch.object(
+            ctypes, "WinDLL", return_value=fake, create=True
+        ), patch.object(Path, "unlink", side_effect=PermissionError("PRIVATE")):
+            with self.assertRaisesRegex(hosts.HostsError, "applied.*backup") as failure:
+                hosts._replace(self.path, new_file)
+        self.assertNotIn("PRIVATE", str(failure.exception))
+        self.assertEqual(self.path.read_bytes(), b"changed")
+        self.assertEqual(new_file.with_suffix(".bak").read_bytes(), self.base)

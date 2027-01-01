@@ -2,14 +2,16 @@
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
-from tools.build import build
+from tools.build import archive, build
 
 
 class Distribution(unittest.TestCase):
@@ -41,7 +43,7 @@ class Distribution(unittest.TestCase):
             self.assertEqual(set(package.namelist()), {
                 "__main__.py", "LICENSE", "beaconfence/__main__.py", "beaconfence/__init__.py",
                 "beaconfence/cli.py", "beaconfence/audit.py", "beaconfence/hosts.py",
-                "beaconfence/profiles.py",
+                "beaconfence/profiles.py", "beaconfence/sqlcache.py",
             })
         (self.root / "socket.py").write_text("raise AssertionError", encoding="utf-8")
         result = subprocess.run(
@@ -68,8 +70,6 @@ class Distribution(unittest.TestCase):
         other.write_bytes(b"must survive")
         linked = self.out / "SHA256SUMS"
         linked.unlink()
-        import os
-
         os.link(other, linked)
         with self.assertRaises(ValueError):
             build(self.out)
@@ -87,3 +87,14 @@ class Distribution(unittest.TestCase):
                     self.assertEqual(entry.create_system, 3)
                     self.assertEqual(entry.external_attr >> 16, 0o100644)
                     self.assertEqual(entry.date_time, (1980, 1, 1, 0, 0, 0))
+
+    def test_does_not_package_an_input_linked_to_an_unrelated_file(self):
+        # This uses an isolated synthetic source tree containing two hard links.
+        source = self.root / "innocent.py"
+        other = self.root / "unrelated.data"
+        other.write_bytes(b"PRIVATE")
+        (self.root / "LICENSE").write_bytes(b"synthetic")
+        os.link(other, source)
+        with patch("tools.build.ROOT", self.root), self.assertRaises(ValueError):
+            archive({"innocent.py": source})
+        self.assertEqual(other.read_bytes(), b"PRIVATE")
