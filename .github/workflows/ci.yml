@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: ubuntu-latest, python: "3.9"}
+          - {os: ubuntu-24.04, python: "3.9"}
           - {os: ubuntu-latest, python: "3.14"}
           - {os: macos-latest, python: "3.13"}
           - {os: windows-latest, python: "3.13"}
@@ -125,11 +125,13 @@ jobs:
       - name: Validate extension rules and requests against loopback
         run: |
           set -eo pipefail
-          docker run --rm --network none --cap-drop ALL --security-opt=no-new-privileges \
-            --cpus 2 --memory 1440m -v "$PWD/extension:/work/extension:ro" \
-            -v "$PWD/tools/browser_smoke.cjs:/work/browser_smoke.cjs:ro" -w /work \
+          # Chromium stores its compiled rules beside an unpacked extension.
+          # Extract a disposable copy so the source checkout stays untouched.
+          git archive HEAD extension tools/browser_smoke.cjs | \
+            docker run -i --rm --network none --cap-drop ALL --security-opt=no-new-privileges \
+            --cpus 2 --memory 1440m -w /work \
             mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe \
-            node browser_smoke.cjs
+            bash -ec 'tar --no-same-owner -xf -; node tools/browser_smoke.cjs'
 
   gate:
     name: Quality Gate
