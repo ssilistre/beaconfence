@@ -1,0 +1,30 @@
+komut: python3 -B -m unittest tests.test_cli
+dosya: beaconfence/cli.py
+bul: "profiles.discover(include_inaccessible=True)"
+degistir: "profiles.discover(include_inaccessible=False)"
+hash: e7109ab2976a4500
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: 7eb2b93401e1d7f5
+---
+F............
+======================================================================
+FAIL: test_auto_discovery_distinguishes_missing_and_unreadable_candidates (tests.test_cli.ControlSurface.test_auto_discovery_distinguishes_missing_and_unreadable_candidates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 163, in test_auto_discovery_distinguishes_missing_and_unreadable_candidates
+    self.assertEqual((code, json.loads(out)["skipped_entries"]), (2, 1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (0, 0) != (2, 1)
+
+First differing element 0:
+0
+2
+
+- (0, 0)
++ (2, 1)
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.004s
+
+FAILED (failures=1)

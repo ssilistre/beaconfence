@@ -1,0 +1,23 @@
+komut: python3 -B -m unittest tests.test_extension
+dosya: extension/manifest.json
+bul: "\"enabled\": true"
+degistir: "\"enabled\": false"
+hash: 4e9f9f0e63ae6440
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: 01dbf77b12da2ad4
+---
+....F.
+======================================================================
+FAIL: test_only_static_blocking_permission (tests.test_extension.ExtensionPackage.test_only_static_blocking_permission)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_extension.py", line 120, in test_only_static_blocking_permission
+    self.assertIs(resources[0]["enabled"], True)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not True
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+FAILED (failures=1)

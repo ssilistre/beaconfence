@@ -1,0 +1,30 @@
+komut: python3 -B -m unittest tests.test_profiles
+dosya: beaconfence/profiles.py
+bul: "os.O_DIRECTORY | os.O_NOFOLLOW | os.O_NONBLOCK"
+degistir: "os.O_DIRECTORY | os.O_NONBLOCK"
+hash: 20c0beeaab700bc0
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: 8993dd51cda8f48c
+---
+.F.......
+======================================================================
+FAIL: test_discover_rejects_links_in_parent_components (tests.test_profiles.DesktopProfiles.test_discover_rejects_links_in_parent_components)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_profiles.py", line 131, in test_discover_rejects_links_in_parent_components
+    self.assertEqual(discover(), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [PosixPath('/tmp/tmpfpc74105/.config/Claude/Cache/Cache_Data')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+PosixPath('/tmp/tmpfpc74105/.config/Claude/Cache/Cache_Data')
+
+- [PosixPath('/tmp/tmpfpc74105/.config/Claude/Cache/Cache_Data')]
++ []
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.141s
+
+FAILED (failures=1)

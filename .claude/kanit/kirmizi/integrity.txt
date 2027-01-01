@@ -1,0 +1,23 @@
+komut: python3 -B -m unittest tests.test_audit
+dosya: beaconfence/audit.py
+bul: "zlib.crc32(info) != crc"
+degistir: "False"
+hash: 46557e69426c1acf
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: fea68fb2046c5811
+---
+..F.................
+======================================================================
+FAIL: test_damaged_lengths_footers_and_integrity_checks_are_partial (tests.test_audit.CacheAudit.test_damaged_lengths_footers_and_integrity_checks_are_partial)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_audit.py", line 265, in test_damaged_lengths_footers_and_integrity_checks_are_partial
+    self.assertEqual(report["skipped_entries"], 13)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 12 != 13
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.294s
+
+FAILED (failures=1)

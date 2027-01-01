@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">BeaconFence</title>
+  <rect x="0" y="0" width="128" height="128" rx="28" fill="#112b32"/>
+  <rect x="50" y="18" width="28" height="28" rx="14" fill="#bbef68"/>
+  <rect x="18" y="28" width="22" height="8" rx="4" fill="#bbef68"/>
+  <rect x="88" y="28" width="22" height="8" rx="4" fill="#bbef68"/>
+  <rect x="22" y="66" width="18" height="40" rx="5" fill="#f7f9f5"/>
+  <rect x="54" y="56" width="20" height="50" rx="5" fill="#bbef68"/>
+  <rect x="88" y="66" width="18" height="40" rx="5" fill="#f7f9f5"/>
+</svg>

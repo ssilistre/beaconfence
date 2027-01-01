@@ -1,0 +1,23 @@
+komut: python3 -B -m unittest tests.test_build
+dosya: tools/build.py
+bul: "target.stat().st_nlink != 1"
+degistir: "target.stat().st_nlink < 1"
+hash: c5e0ae35d97d545c
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: a16dc65572460d88
+---
+.F....
+======================================================================
+FAIL: test_build_refuses_linked_outputs_and_surplus_files (tests.test_build.Distribution.test_build_refuses_linked_outputs_and_surplus_files)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_build.py", line 74, in test_build_refuses_linked_outputs_and_surplus_files
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.381s
+
+FAILED (failures=1)

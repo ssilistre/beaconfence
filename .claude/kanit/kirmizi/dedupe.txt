@@ -1,0 +1,31 @@
+komut: python3 -B -m unittest tests.test_audit
+dosya: beaconfence/audit.py
+bul: "if token in self.seen:"
+degistir: "if False:"
+hash: 46557e69426c1acf
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: e11406fbba1ac23d
+---
+F...................
+======================================================================
+FAIL: test_aggregate_schema_never_includes_input_names_values_or_hashes (tests.test_audit.CacheAudit.test_aggregate_schema_never_includes_input_names_values_or_hashes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_audit.py", line 73, in test_aggregate_schema_never_includes_input_names_values_or_hashes
+    self.assertEqual(report, {
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^
+        "scanned_entries": 5,
+        ^^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+        "response_days_utc": {"2026-07-01": 1},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    })
+    ^^
+AssertionError: {'sca[14 chars] 5, 'skipped_entries': 0, 'matched_entries': 3[245 chars]: 1}} != {'sca[14 chars] 5, 'matched_entries': 3, 'unique_beacons': 2,[245 chars]: 1}}
+Diff is 700 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.280s
+
+FAILED (failures=1)

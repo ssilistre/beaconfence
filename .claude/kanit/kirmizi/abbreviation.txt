@@ -1,0 +1,77 @@
+komut: python3 -B -m unittest tests.test_cli
+dosya: beaconfence/cli.py
+bul: "allow_abbrev=False"
+degistir: "allow_abbrev=True"
+hash: e7109ab2976a4500
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: df5439b93b2b409e
+---
+.......FFFFFFF.....
+======================================================================
+FAIL: test_only_explicit_apply_changes_the_hosts_file (tests.test_cli.ControlSurface.test_only_explicit_apply_changes_the_hosts_file) (flag='--app')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 51, in test_only_explicit_apply_changes_the_hosts_file
+    self.assertNotEqual(code, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_only_explicit_apply_changes_the_hosts_file (tests.test_cli.ControlSurface.test_only_explicit_apply_changes_the_hosts_file) (flag='--a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 51, in test_only_explicit_apply_changes_the_hosts_file
+    self.assertNotEqual(code, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_only_explicit_apply_changes_the_hosts_file (tests.test_cli.ControlSurface.test_only_explicit_apply_changes_the_hosts_file) (flag='-a')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 52, in test_only_explicit_apply_changes_the_hosts_file
+    self.assertEqual(self.hosts.read_bytes(), self.original)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'# P[36 chars]AME\n# BEGIN BeaconFence v1\n0.0.0.0 s-cdn.ant[54 chars]v1\n' != b'# P[36 chars]AME\n'
+
+======================================================================
+FAIL: test_only_explicit_apply_changes_the_hosts_file (tests.test_cli.ControlSurface.test_only_explicit_apply_changes_the_hosts_file) (flag='--apply=false')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 52, in test_only_explicit_apply_changes_the_hosts_file
+    self.assertEqual(self.hosts.read_bytes(), self.original)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'# P[36 chars]AME\n# BEGIN BeaconFence v1\n0.0.0.0 s-cdn.ant[54 chars]v1\n' != b'# P[36 chars]AME\n'
+
+======================================================================
+FAIL: test_only_explicit_apply_changes_the_hosts_file (tests.test_cli.ControlSurface.test_only_explicit_apply_changes_the_hosts_file) (flag='--hosts')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 52, in test_only_explicit_apply_changes_the_hosts_file
+    self.assertEqual(self.hosts.read_bytes(), self.original)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'# P[36 chars]AME\n# BEGIN BeaconFence v1\n0.0.0.0 s-cdn.ant[54 chars]v1\n' != b'# P[36 chars]AME\n'
+
+======================================================================
+FAIL: test_only_explicit_apply_changes_the_hosts_file (tests.test_cli.ControlSurface.test_only_explicit_apply_changes_the_hosts_file) (flag='--path')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 52, in test_only_explicit_apply_changes_the_hosts_file
+    self.assertEqual(self.hosts.read_bytes(), self.original)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'# P[36 chars]AME\n# BEGIN BeaconFence v1\n0.0.0.0 s-cdn.ant[54 chars]v1\n' != b'# P[36 chars]AME\n'
+
+======================================================================
+FAIL: test_only_explicit_apply_changes_the_hosts_file (tests.test_cli.ControlSurface.test_only_explicit_apply_changes_the_hosts_file) (flag='--enable')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 52, in test_only_explicit_apply_changes_the_hosts_file
+    self.assertEqual(self.hosts.read_bytes(), self.original)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'# P[36 chars]AME\n# BEGIN BeaconFence v1\n0.0.0.0 s-cdn.ant[54 chars]v1\n' != b'# P[36 chars]AME\n'
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.104s
+
+FAILED (failures=7)

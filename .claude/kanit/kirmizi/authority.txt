@@ -1,0 +1,32 @@
+komut: python3 -B -m unittest tests.test_audit
+dosya: beaconfence/audit.py
+bul: "resource.netloc.lower() not in (HOST, HOST + \":443\")"
+degistir: "HOST not in resource.netloc.lower()"
+hash: 46557e69426c1acf
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: 9cec3cc8052374ea
+---
+.....F..........F...
+======================================================================
+FAIL: test_endpoint_is_anchored_to_https_authority_literal_path_and_query (tests.test_audit.CacheAudit.test_endpoint_is_anchored_to_https_authority_literal_path_and_query)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_audit.py", line 158, in test_endpoint_is_anchored_to_https_authority_literal_path_and_query
+    self.assertEqual(report["matched_entries"], 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5 != 0
+
+======================================================================
+FAIL: test_script_files_are_counted_by_path_on_the_same_https_host (tests.test_audit.CacheAudit.test_script_files_are_counted_by_path_on_the_same_https_host)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_audit.py", line 174, in test_script_files_are_counted_by_path_on_the_same_https_host
+    self.assertEqual(report["script_entries"], 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 4 != 3
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.218s
+
+FAILED (failures=2)

@@ -1,0 +1,41 @@
+komut: python3 -B -m unittest tests.test_audit
+dosya: beaconfence/audit.py
+bul: "if not self.counts[\"scanned_entries\"]:"
+degistir: "if False:"
+hash: 46557e69426c1acf
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: db446685e71bd368
+---
+........F.F........F
+======================================================================
+FAIL: test_links_fifo_and_subdirectories_are_never_read (tests.test_audit.CacheAudit.test_links_fifo_and_subdirectories_are_never_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_audit.py", line 312, in test_links_fifo_and_subdirectories_are_never_read
+    with self.assertRaises(AuditError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: AuditError not raised
+
+======================================================================
+FAIL: test_missing_unsupported_or_unreadable_is_not_a_zero_result (tests.test_audit.CacheAudit.test_missing_unsupported_or_unreadable_is_not_a_zero_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_audit.py", line 286, in test_missing_unsupported_or_unreadable_is_not_a_zero_result
+    with self.assertRaises(AuditError) as failure:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: AuditError not raised
+
+======================================================================
+FAIL: test_unc_cache_cannot_trigger_a_filesystem_lookup (tests.test_audit.CacheAudit.test_unc_cache_cannot_trigger_a_filesystem_lookup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_audit.py", line 349, in test_unc_cache_cannot_trigger_a_filesystem_lookup
+    with self.assertRaises(AuditError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: AuditError not raised
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.154s
+
+FAILED (failures=3)

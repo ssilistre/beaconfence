@@ -1,0 +1,48 @@
+komut: python3 -B -m unittest tests.test_sqlcache
+dosya: beaconfence/sqlcache.py
+bul: "(\"-wal\", \"-shm\", \"-journal\")"
+degistir: "(\"-shm\", \"-journal\")"
+hash: d866a9d594292965
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: 250708af95566192
+---
+.......F....F.....
+======================================================================
+FAIL: test_late_sidecar_discards_provisional_counts_and_preserves_simple_entries (tests.test_sqlcache.SqlCache.test_late_sidecar_discards_provisional_counts_and_preserves_simple_entries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_sqlcache.py", line 270, in test_late_sidecar_discards_provisional_counts_and_preserves_simple_entries
+    self.assertEqual(report["scanned_entries"], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_sidecars_stop_the_read_before_connecting (tests.test_sqlcache.SqlCache.test_sidecars_stop_the_read_before_connecting)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_sqlcache.py", line 214, in test_sidecars_stop_the_read_before_connecting
+    scan([self.cache])
+    ~~~~^^^^^^^^^^^^^^
+  File "/work/beaconfence/audit.py", line 286, in scan
+    summary = _sql_shard(summary, path, directory, entry.name, deadline)
+  File "/work/beaconfence/audit.py", line 254, in _sql_shard
+    for row in sqlcache.rows(root, directory, name, remaining, deadline):
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/beaconfence/sqlcache.py", line 234, in rows
+    sqlite3.connect(uri, uri=True, timeout=0, cached_statements=0)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+AssertionError: active shard opened
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.100s
+
+FAILED (failures=2)

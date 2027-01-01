@@ -1,0 +1,34 @@
+id	ozellik	kapsar	komut	hash	zaman	commit
+target-parent	The rules never block the parent domain	beaconfence/__init__.py,tests/test_cli.py	python3 -B -m unittest tests.test_cli	6a71e626799f5dfd	2027-01-01T17:56	780f772
+target-neighbor	The API host stays outside the policy	beaconfence/__init__.py,tests/test_cli.py	python3 -B -m unittest tests.test_cli	6a71e626799f5dfd	2027-01-01T17:57	780f772
+target-wildcard	The target is a literal, never a wildcard	beaconfence/__init__.py,tests/test_cli.py	python3 -B -m unittest tests.test_cli	6a71e626799f5dfd	2027-01-01T17:57	780f772
+foreign	Manual hosts mappings stay under their owner's control	beaconfence/hosts.py,tests/test_hosts.py	python3 -B -m unittest tests.test_hosts	b392fa908a85d511	2027-01-01T17:57	780f772
+hardlink	Reject files with more than one hard link	beaconfence/hosts.py,tests/test_hosts.py	python3 -B -m unittest tests.test_hosts	b392fa908a85d511	2027-01-01T17:57	780f772
+stale-write	Do not overwrite concurrent edits	beaconfence/hosts.py,tests/test_hosts.py	python3 -B -m unittest tests.test_hosts	b392fa908a85d511	2027-01-01T17:57	780f772
+rollback	An edited block cannot be silently removed	beaconfence/hosts.py,tests/test_hosts.py	python3 -B -m unittest tests.test_hosts	b392fa908a85d511	2027-01-01T17:57	780f772
+authority	Ignore URL lookalikes	beaconfence/audit.py,tests/test_audit.py	python3 -B -m unittest tests.test_audit	46557e69426c1acf	2027-01-01T17:57	780f772
+integrity	Reject corrupt header checksums	beaconfence/audit.py,tests/test_audit.py	python3 -B -m unittest tests.test_audit	46557e69426c1acf	2027-01-01T17:57	780f772
+dedupe	Count a repeated URL once	beaconfence/audit.py,tests/test_audit.py	python3 -B -m unittest tests.test_audit	46557e69426c1acf	2027-01-01T17:57	780f772
+missing	No valid entries never counts as a clean scan	beaconfence/audit.py,tests/test_audit.py	python3 -B -m unittest tests.test_audit	46557e69426c1acf	2027-01-01T17:57	780f772
+remote	Refuse redirected Windows network drives	beaconfence/profiles.py,tests/test_profiles.py	python3 -B -m unittest tests.test_profiles	20c0beeaab700bc0	2027-01-01T17:57	780f772
+junction	Reject Windows junctions before descent	beaconfence/profiles.py,tests/test_profiles.py	python3 -B -m unittest tests.test_profiles	20c0beeaab700bc0	2027-01-01T17:57	780f772
+parent-link	Do not follow untrusted parent directories	beaconfence/profiles.py,tests/test_profiles.py	python3 -B -m unittest tests.test_profiles	20c0beeaab700bc0	2027-01-01T17:58	780f772
+sql-doomed	Ignore rows pending deletion	beaconfence/sqlcache.py,tests/test_sqlcache.py	python3 -B -m unittest tests.test_sqlcache	d866a9d594292965	2027-01-01T17:58	780f772
+sql-sidecar	Reject a shard with a WAL	beaconfence/sqlcache.py,tests/test_sqlcache.py	python3 -B -m unittest tests.test_sqlcache	d866a9d594292965	2027-01-01T17:58	780f772
+sql-columns	Do not authorize unrelated resource metadata	beaconfence/sqlcache.py,tests/test_sqlcache.py	python3 -B -m unittest tests.test_sqlcache	d866a9d594292965	2027-01-01T17:58	780f772
+sql-integrity	Reject mismatched key checksums	beaconfence/sqlcache.py,tests/test_sqlcache.py	python3 -B -m unittest tests.test_sqlcache	d866a9d594292965	2027-01-01T17:58	780f772
+consent	A preview cannot write hosts	beaconfence/cli.py,tests/test_cli.py	python3 -B -m unittest tests.test_cli	e7109ab2976a4500	2027-01-01T17:58	780f772
+abbreviation	A shortened flag cannot authorize a write	beaconfence/cli.py,tests/test_cli.py	python3 -B -m unittest tests.test_cli	e7109ab2976a4500	2027-01-01T17:58	780f772
+mixed-dns	A mixed DNS answer cannot pass verification	beaconfence/cli.py,tests/test_cli.py	python3 -B -m unittest tests.test_cli	e7109ab2976a4500	2027-01-01T17:58	780f772
+partial	Strict audit rejects incomplete negative results	beaconfence/cli.py,tests/test_cli.py	python3 -B -m unittest tests.test_cli	e7109ab2976a4500	2027-01-01T17:59	780f772
+discovery	Automatic scans report inaccessible profiles	beaconfence/cli.py,tests/test_cli.py	python3 -B -m unittest tests.test_cli	e7109ab2976a4500	2027-01-01T17:59	780f772
+permission	The extension cannot read tabs	extension/manifest.json,tests/test_extension.py	python3 -B -m unittest tests.test_extension	4e9f9f0e63ae6440	2027-01-01T17:59	780f772
+enabled	Enable static filtering at install	extension/manifest.json,tests/test_extension.py	python3 -B -m unittest tests.test_extension	4e9f9f0e63ae6440	2027-01-01T17:59	780f772
+site-access	No permission to read all sites	extension/manifest.json,tests/test_extension.py	python3 -B -m unittest tests.test_extension	4e9f9f0e63ae6440	2027-01-01T17:59	780f772
+navigation	Include top-level requests	extension/rules.json,tests/test_extension.py	python3 -B -m unittest tests.test_extension	f03273cdbdf0b780	2027-01-01T17:59	780f772
+action	Navigation requests must be blocked	extension/rules.json,tests/test_extension.py	python3 -B -m unittest tests.test_extension	f03273cdbdf0b780	2027-01-01T17:59	780f772
+case	Block case variants of the host	extension/rules.json,tests/test_extension.py	python3 -B -m unittest tests.test_extension	f03273cdbdf0b780	2027-01-01T17:59	780f772
+package-input	Reject hard-linked input files	tools/build.py,tests/test_build.py	python3 -B -m unittest tests.test_build	c5e0ae35d97d545c	2027-01-01T17:59	780f772
+package-links	Do not follow hard links when building	tools/build.py,tests/test_build.py	python3 -B -m unittest tests.test_build	c5e0ae35d97d545c	2027-01-01T17:59	780f772
+package-extras	Reject unlisted files in the output directory	tools/build.py,tests/test_build.py	python3 -B -m unittest tests.test_build	c5e0ae35d97d545c	2027-01-01T17:59	780f772
+package-allowlist	Never include project tooling in the installed extension	tools/build.py,tests/test_build.py	python3 -B -m unittest tests.test_build	c5e0ae35d97d545c	2027-01-01T17:59	780f772

@@ -1,0 +1,30 @@
+komut: python3 -B -m unittest tests.test_build
+dosya: tools/build.py
+bul: "\"popup.css\","
+degistir: "\"popup.css\", \"../tools/build.py\","
+hash: c5e0ae35d97d545c
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: 7dc0da9557030568
+---
+F.....
+======================================================================
+FAIL: test_browser_package_contains_no_code_or_unlisted_assets (tests.test_build.Distribution.test_browser_package_contains_no_code_or_unlisted_assets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_build.py", line 58, in test_browser_package_contains_no_code_or_unlisted_assets
+    self.assertEqual(set(package.namelist()), {
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "manifest.json", "popup.html", "popup.css", "rules.json", "LICENSE",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "icons/16.png", "icons/32.png", "icons/48.png", "icons/128.png",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    })
+    ^^
+AssertionError: Items in the first set but not the second:
+'../tools/build.py'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.385s
+
+FAILED (failures=1)

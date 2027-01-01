@@ -1,0 +1,96 @@
+komut: python3 -B -m unittest tests.test_cli
+dosya: beaconfence/__init__.py
+bul: "\"s-cdn.anthropic.com\""
+degistir: "\"api.anthropic.com\""
+hash: 6a71e626799f5dfd
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: c2d810b5d8bb363d
+---
+.F..FF.F..FF.
+======================================================================
+FAIL: test_dry_runs_and_status_have_no_dns_or_disk_side_effects (tests.test_cli.ControlSurface.test_dry_runs_and_status_have_no_dns_or_disk_side_effects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 42, in test_dry_runs_and_status_have_no_dns_or_disk_side_effects
+    self.assertIn("s-cdn.anthropic.com", out)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 's-cdn.anthropic.com' not found in 'Preview only. Target: api.anthropic.com (system-wide).\nWould add a managed block with these mappings:\n0.0.0.0 api.anthropic.com\n:: api.anthropic.com\nTo confirm, repeat block with --apply as an administrator.\n'
+
+======================================================================
+FAIL: test_human_mode_with_dates_and_counts_excludes_private_data (tests.test_cli.ControlSurface.test_human_mode_with_dates_and_counts_excludes_private_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 145, in test_human_mode_with_dates_and_counts_excludes_private_data
+    self.assertIn("2026-07-01", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-07-01' not found in 'BeaconFence  /  Local cache audit\n  Readable entries        1\n  Matching entries        0\n  Unique beacon URLs      0\n  With a 2xx response     0\n  Cached script entries   0\n\n  With title / page URL   0 / 0\n  With a nonempty ui      0\n  Chat / scheduled paths  0 / 0\n  Stable hex/UUID fields  0\n\nCached evidence is incomplete. Counts cannot establish server retention.\n'
+
+======================================================================
+FAIL: test_local_rules_match_the_exact_target_only (tests.test_cli.ControlSurface.test_local_rules_match_the_exact_target_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 94, in test_local_rules_match_the_exact_target_only
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        self.run_cli("rules", "hosts"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (0, "0.0.0.0 s-cdn.anthropic.com\n:: s-cdn.anthropic.com\n", ""),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: (0, '0.0.0.0 api.anthropic.com\n:: api.anthropic.com\n', '') != (0, '0.0.0.0 s-cdn.anthropic.com\n:: s-cdn.anthropic.com\n', '')
+
+First differing element 1:
+'0.0.0.0 api.anthropic.com\n:: api.anthropic.com\n'
+'0.0.0.0 s-cdn.anthropic.com\n:: s-cdn.anthropic.com\n'
+
+- (0, '0.0.0.0 api.anthropic.com\n:: api.anthropic.com\n', '')
+?              ^^^                   ^^^
+
++ (0, '0.0.0.0 s-cdn.anthropic.com\n:: s-cdn.anthropic.com\n', '')
+?              ^^^^^                   ^^^^^
+
+
+======================================================================
+FAIL: test_only_explicit_apply_changes_the_hosts_file (tests.test_cli.ControlSurface.test_only_explicit_apply_changes_the_hosts_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 54, in test_only_explicit_apply_changes_the_hosts_file
+    self.assertIn(b"s-cdn.anthropic.com", self.hosts.read_bytes())
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b's-cdn.anthropic.com' not found in b'# PRIVATE-COMMENT\n192.0.2.22 PRIVATE-NAME\n# BEGIN BeaconFence v1\n0.0.0.0 api.anthropic.com\n:: api.anthropic.com\n# END BeaconFence v1\n'
+
+======================================================================
+FAIL: test_strict_audit_distinguishes_hits_from_incomplete_negatives (tests.test_cli.ControlSurface.test_strict_audit_distinguishes_hits_from_incomplete_negatives)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 131, in test_strict_audit_distinguishes_hits_from_incomplete_negatives
+    self.assertEqual((code, out), (1, "1\n"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: (2, '0\n') != (1, '1\n')
+
+First differing element 0:
+2
+1
+
+- (2, '0\n')
+?  ^   ^
+
++ (1, '1\n')
+?  ^   ^
+
+
+======================================================================
+FAIL: test_unmanaged_mapping_never_returns_successful_install (tests.test_cli.ControlSurface.test_unmanaged_mapping_never_returns_successful_install)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 73, in test_unmanaged_mapping_never_returns_successful_install
+    self.assertNotEqual(code, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 0 == 0
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.775s
+
+FAILED (failures=6)

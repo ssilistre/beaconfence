@@ -1,0 +1,32 @@
+komut: python3 -B -m unittest tests.test_cli
+dosya: beaconfence/cli.py
+bul: "enable=enable, apply=args.apply"
+degistir: "enable=enable, apply=True"
+hash: e7109ab2976a4500
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: 63e1565f2e70d740
+---
+.F.F.........
+======================================================================
+FAIL: test_dry_runs_and_status_have_no_dns_or_disk_side_effects (tests.test_cli.ControlSurface.test_dry_runs_and_status_have_no_dns_or_disk_side_effects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 45, in test_dry_runs_and_status_have_no_dns_or_disk_side_effects
+    self.assertEqual(self.hosts.read_bytes(), self.original)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'# P[36 chars]AME\n# BEGIN BeaconFence v1\n0.0.0.0 s-cdn.ant[54 chars]v1\n' != b'# P[36 chars]AME\n'
+
+======================================================================
+FAIL: test_environment_cannot_activate_an_edit (tests.test_cli.ControlSurface.test_environment_cannot_activate_an_edit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_cli.py", line 113, in test_environment_cannot_activate_an_edit
+    self.assertEqual(self.hosts.read_bytes(), self.original)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'# P[36 chars]AME\n# BEGIN BeaconFence v1\n0.0.0.0 s-cdn.ant[54 chars]v1\n' != b'# P[36 chars]AME\n'
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.340s
+
+FAILED (failures=2)

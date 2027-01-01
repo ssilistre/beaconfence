@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="280" viewBox="0 0 1120 280" role="img" aria-labelledby="name desc">
+  <title id="name">BeaconFence</title>
+  <desc id="desc">Local privacy controls for Claude. A line of signals stops at a bright fence.</desc>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.2" fill="#92c4b7" opacity=".28"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1120" height="280" rx="24"/></clipPath>
+    <clipPath id="before"><path d="M580 0h270v280H580z"/></clipPath>
+    <linearGradient id="bg" x2="1" y2=".1">
+      <stop stop-color="#10282f"/><stop offset="1" stop-color="#123f42"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="url(#bg)" d="M0 0h1120v280H0z"/>
+    <path fill="url(#dots)" d="M580 0h540v280H580z"/>
+    <g transform="translate(55 93) scale(.74)">
+      <g fill="#bbef68">
+        <circle cx="64" cy="32" r="14"/>
+        <rect x="18" y="28" width="22" height="8" rx="4"/>
+        <rect x="88" y="28" width="22" height="8" rx="4"/>
+        <rect x="54" y="56" width="20" height="50" rx="5"/>
+      </g>
+      <g fill="#f7f9f5">
+        <rect x="22" y="66" width="18" height="40" rx="5"/>
+        <rect x="88" y="66" width="18" height="40" rx="5"/>
+      </g>
+    </g>
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+      <text x="162" y="146" font-size="67" letter-spacing="-3.1" font-weight="700" fill="#f7f9f5">BeaconFence</text>
+      <text x="166" y="187" font-size="25" letter-spacing="-.55" fill="#b7dcd1">Local privacy controls for Claude</text>
+    </g>
+    <g fill="none" stroke="#6db8a8" stroke-width="1.5" clip-path="url(#before)">
+      <circle cx="850" cy="140" r="200" opacity=".25"/>
+      <circle cx="850" cy="140" r="175" opacity=".35"/>
+      <circle cx="850" cy="140" r="150" opacity=".45"/>
+      <circle cx="850" cy="140" r="125" opacity=".6"/>
+      <circle cx="850" cy="140" r="100" opacity=".75"/>
+      <circle cx="850" cy="140" r="75" opacity=".9"/>
+      <circle cx="850" cy="140" r="50"/>
+    </g>
+    <path fill="none" stroke="#78aeaa" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 10" d="M880 140h175"/>
+    <circle cx="1055" cy="140" r="10" fill="#123f42" stroke="#78aeaa" stroke-width="2.5"/>
+    <path fill="none" stroke="#bbef68" stroke-width="5" stroke-linecap="round" d="M634 140h195M850 37v206"/>
+    <circle cx="634" cy="140" r="10" fill="#bbef68"/>
+    <g transform="translate(850 140)">
+      <circle r="33" fill="#bbef68"/>
+      <path fill="none" stroke="#112b32" stroke-width="5.5" stroke-linecap="round" d="M-10-10 10 10M-10 10 10-10"/>
+    </g>
+  </g>
+</svg>

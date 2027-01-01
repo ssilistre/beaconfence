@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security or privacy issue privately
+    url: https://github.com/ssilistre/beaconfence/security/advisories/new
+    about: For data disclosure, unsafe privileged writes or other security risks.
+  - name: Read the troubleshooting guide
+    url: https://github.com/ssilistre/beaconfence/blob/main/docs/troubleshooting.md
+    about: For resolver results, permissions, supported formats and rollback.

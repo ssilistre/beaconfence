@@ -1,0 +1,42 @@
+komut: python3 -B -m unittest tests.test_sqlcache
+dosya: beaconfence/sqlcache.py
+bul: "\"check_sum\", \"doomed\"):"
+degistir: "\"check_sum\", \"doomed\", \"last_used\"):"
+hash: d866a9d594292965
+temiz_cikis: 0
+kirmizi_cikis: 1
+ozet: 55e7b5c5565e0a55
+---
+................F.
+======================================================================
+FAIL: test_uri_query_controls_limits_and_authorizer (tests.test_sqlcache.SqlCache.test_uri_query_controls_limits_and_authorizer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/tests/test_sqlcache.py", line 307, in test_uri_query_controls_limits_and_authorizer
+    self.assertEqual(scan([folder])["matched_entries"], 1)
+                     ~~~~^^^^^^^^^^
+  File "/work/beaconfence/audit.py", line 286, in scan
+    summary = _sql_shard(summary, path, directory, entry.name, deadline)
+  File "/work/beaconfence/audit.py", line 254, in _sql_shard
+    for row in sqlcache.rows(root, directory, name, remaining, deadline):
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/beaconfence/sqlcache.py", line 236, in rows
+    _prepare(db, deadline)
+    ~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1240, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "/work/tests/test_sqlcache.py", line 301, in prepare
+    with self.assertRaises(sqlite3.DatabaseError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: DatabaseError not raised
+
+----------------------------------------------------------------------
+Ran 18 tests in 3.772s
+
+FAILED (failures=1)

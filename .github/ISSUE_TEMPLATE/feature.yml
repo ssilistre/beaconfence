@@ -1,0 +1,26 @@
+name: Feature or coverage request
+description: Propose a change and describe what should keep working.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What should the user be able to do?
+      description: Use only fabricated examples. Do not post private URLs, screenshots or logs.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and evidence
+      description: For new endpoints, provide a public source, exact hostname, and a control that should stay reachable.
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: Trade-offs
+      description: What might break? How could the user reverse the change?
+    validations:
+      required: true
