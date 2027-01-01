@@ -58,7 +58,8 @@ jobs:
         with:
           python-version: "3.13"
       - name: Install the pinned development linter
-        run: python3 -m pip install --require-hashes --only-binary=:all: --no-deps -r requirements-dev.txt
+        run: |
+          python3 -m pip install --require-hashes --only-binary=:all: --no-deps -r requirements-dev.txt
       - name: Test the test-quality checker
         run: python3 .claude/test-kalitesi.py --self-test
       - name: Verify all checks
