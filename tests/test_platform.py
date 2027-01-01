@@ -6,9 +6,27 @@ import time
 import unittest
 from contextlib import closing
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from beaconfence import profiles, sqlcache
 from tests.test_sqlcache import HIT, shard, sqlite3
+
+
+class WindowsTimestamps(unittest.TestCase):
+    def test_windows_stat_and_fstat_ctime_can_have_different_meanings(self):
+        common = dict(st_mode=0o100600, st_nlink=1, st_size=4096, st_mtime_ns=5, st_ino=3, st_dev=2)
+        for extra in ({}, {"st_birthtime_ns": 1}):
+            by_path = SimpleNamespace(**common, **extra, st_ctime_ns=1)
+            by_handle = SimpleNamespace(**common, **extra, st_ctime_ns=4)
+            with patch.object(sqlcache, "os", SimpleNamespace(name="nt")):
+                self.assertEqual(sqlcache._state(by_path), sqlcache._state(by_handle))
+                by_handle.st_mtime_ns = 6
+                self.assertNotEqual(sqlcache._state(by_path), sqlcache._state(by_handle))
+            with patch.object(sqlcache, "os", SimpleNamespace(name="posix")):
+                by_handle.st_mtime_ns = 5
+                self.assertNotEqual(sqlcache._state(by_path), sqlcache._state(by_handle))
+
 
 if sqlite3 and hasattr(sqlite3.Connection, "setlimit"):
     class NativeFileGuard(unittest.TestCase):
