@@ -1,0 +1,44 @@
+# Python and local build outputs
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+dist/
+build/
+*.egg-info/
+.coverage
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.wt/
+node_modules/
+# Local operator notes and agent integrations
+/.claude/*
+!/.claude/test-kalitesi.py
+!/.claude/kanit.py
+!/.claude/kanit/
+!/.claude/hooks/
+/.claude/hooks/*
+!/.claude/hooks/git-kapisi.py
+/CLAUDE.md
+# Never include a profile, network trace, hosts file, or an audit export
+Cache/
+Cache_Data/
+*_0
+*_1
+*.har
+*.pcap*
+*.log
+*.bak
+*.env
+.env.*
+hosts
+audit*.json
+profile*/
+evidence/
+*.pem
+*.key
