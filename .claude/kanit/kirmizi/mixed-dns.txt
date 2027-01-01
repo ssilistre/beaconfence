@@ -2,22 +2,22 @@ komut: python3 -B -m unittest tests.test_cli
 dosya: beaconfence/cli.py
 bul: "any(not address.is_unspecified"
 degistir: "all(not address.is_unspecified"
-hash: e7109ab2976a4500
+hash: 2a573b37f5eb4ded
 temiz_cikis: 0
 kirmizi_cikis: 1
-ozet: 3699d3000068080c
+ozet: 6a1de169841158f7
 ---
 ............F
 ======================================================================
 FAIL: test_verify_checks_every_answer_and_never_opens_a_connection (tests.test_cli.ControlSurface.test_verify_checks_every_answer_and_never_opens_a_connection) (addresses=['0.0.0.0', '2001:db8::1'])
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/work/tests/test_cli.py", line 86, in test_verify_checks_every_answer_and_never_opens_a_connection
+  File "/work/tests/test_cli.py", line 88, in test_verify_checks_every_answer_and_never_opens_a_connection
     self.assertEqual(code, expected)
     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
 AssertionError: 0 != 1
 
 ----------------------------------------------------------------------
-Ran 13 tests in 1.219s
+Ran 13 tests in 1.218s
 
 FAILED (failures=1)

@@ -111,7 +111,10 @@ def _state(info: os.stat_result) -> tuple:
         raise ValueError
     if not 512 <= info.st_size <= _MAX_FILE:
         raise ValueError
-    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+    # On Windows stat() can report creation time where fstat() reports
+    # change time (CPython #157671). Compare like fields across the APIs.
+    stamp = getattr(info, "st_birthtime_ns", None) if os.name == "nt" else info.st_ctime_ns
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, stamp
 
 
 def _quiet(path: Path) -> tuple:
@@ -139,7 +142,8 @@ def _offline(root: Path, directory: Union[Path, int], name: str) -> Iterator[str
     else:
         fd = _windows_reader(path)
     try:
-        if _state(os.fstat(fd)) != before:
+        opened = os.fstat(fd)
+        if _state(opened) != before:
             raise ValueError
         if os.name != "nt":
             import fcntl
@@ -157,7 +161,9 @@ def _offline(root: Path, directory: Union[Path, int], name: str) -> Iterator[str
         if _quiet(path) != before:
             raise ValueError
         yield path.as_uri() + "?mode=ro&immutable=1&cache=private"
-        if _state(os.fstat(fd)) != before or _quiet(path) != before:
+        # Compare change time on the same open handle, including on Windows.
+        finished = os.fstat(fd)
+        if finished.st_ctime_ns != opened.st_ctime_ns or _state(finished) != before or _quiet(path) != before:
             raise ValueError
     finally:
         os.close(fd)

@@ -2,10 +2,10 @@ komut: python3 -B -m unittest tests.test_sqlcache
 dosya: beaconfence/sqlcache.py
 bul: "WHERE doomed=0 LIMIT ?"
 degistir: "WHERE doomed IN (0,1) LIMIT ?"
-hash: d866a9d594292965
+hash: 07f9720068e6042f
 temiz_cikis: 0
 kirmizi_cikis: 1
-ozet: bda938df881531b0
+ozet: 9fe047924dc97b9c
 ---
 ........F.........
 ======================================================================
@@ -18,6 +18,6 @@ Traceback (most recent call last):
 AssertionError: 4 != 3
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.883s
+Ran 18 tests in 1.647s
 
 FAILED (failures=1)

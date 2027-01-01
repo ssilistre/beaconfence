@@ -73,7 +73,9 @@ def main():
     if violations:
         raise SystemExit(", ".join(sorted(set(violations))))
     if lint:
-        subprocess.run(["ruff", "check", "--", *lint], check=True)
+        result = subprocess.run(["ruff", "check", "--", *lint])
+        if result.returncode:
+            raise SystemExit(result.returncode)
     print(f"Changed Python files checked: {len(lint)}")
 
 

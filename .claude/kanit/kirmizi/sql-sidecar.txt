@@ -2,10 +2,10 @@ komut: python3 -B -m unittest tests.test_sqlcache
 dosya: beaconfence/sqlcache.py
 bul: "(\"-wal\", \"-shm\", \"-journal\")"
 degistir: "(\"-shm\", \"-journal\")"
-hash: d866a9d594292965
+hash: 07f9720068e6042f
 temiz_cikis: 0
 kirmizi_cikis: 1
-ozet: 250708af95566192
+ozet: d011703c8f9cebbd
 ---
 .......F....F.....
 ======================================================================
@@ -29,7 +29,7 @@ Traceback (most recent call last):
   File "/work/beaconfence/audit.py", line 254, in _sql_shard
     for row in sqlcache.rows(root, directory, name, remaining, deadline):
                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work/beaconfence/sqlcache.py", line 234, in rows
+  File "/work/beaconfence/sqlcache.py", line 240, in rows
     sqlite3.connect(uri, uri=True, timeout=0, cached_statements=0)
     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
@@ -43,6 +43,6 @@ Traceback (most recent call last):
 AssertionError: active shard opened
 
 ----------------------------------------------------------------------
-Ran 18 tests in 1.100s
+Ran 18 tests in 0.944s
 
 FAILED (failures=2)

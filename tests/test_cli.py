@@ -47,9 +47,11 @@ class ControlSurface(unittest.TestCase):
     def test_only_explicit_apply_changes_the_hosts_file(self):
         for flag in ("--app", "--a", "-a", "--apply=false", "--hosts", "--path", "--enable"):
             with self.subTest(flag=flag):
+                self.hosts.write_bytes(self.original)
                 code, _, _ = self.run_cli("block", flag)
                 self.assertNotEqual(code, 0)
                 self.assertEqual(self.hosts.read_bytes(), self.original)
+        self.hosts.write_bytes(self.original)
         self.assertEqual(self.run_cli("block", "--apply")[0], 0)
         self.assertIn(b"s-cdn.anthropic.com", self.hosts.read_bytes())
         state = self.run_cli("status", "--json")

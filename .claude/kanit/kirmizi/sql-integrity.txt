@@ -2,10 +2,10 @@ komut: python3 -B -m unittest tests.test_sqlcache
 dosya: beaconfence/sqlcache.py
 bul: "if _persistent_hash(key) != key_hash & _MASK:"
 degistir: "if False:"
-hash: d866a9d594292965
+hash: 07f9720068e6042f
 temiz_cikis: 0
 kirmizi_cikis: 1
-ozet: f845771b648e7dfc
+ozet: 2e8ec8726706cc0c
 ---
 .....F............
 ======================================================================
@@ -18,6 +18,6 @@ Traceback (most recent call last):
 AssertionError: 2 != 1
 
 ----------------------------------------------------------------------
-Ran 18 tests in 1.271s
+Ran 18 tests in 0.876s
 
 FAILED (failures=1)

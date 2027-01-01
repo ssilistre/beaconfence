@@ -15,7 +15,10 @@ from tests.test_sqlcache import HIT, shard, sqlite3
 
 class WindowsTimestamps(unittest.TestCase):
     def test_windows_stat_and_fstat_ctime_can_have_different_meanings(self):
-        common = dict(st_mode=0o100600, st_nlink=1, st_size=4096, st_mtime_ns=5, st_ino=3, st_dev=2)
+        common = {
+            "st_mode": 0o100600, "st_nlink": 1, "st_size": 4096,
+            "st_mtime_ns": 5, "st_ino": 3, "st_dev": 2,
+        }
         for extra in ({}, {"st_birthtime_ns": 1}):
             by_path = SimpleNamespace(**common, **extra, st_ctime_ns=1)
             by_handle = SimpleNamespace(**common, **extra, st_ctime_ns=4)
